@@ -282,7 +282,7 @@ return {..., "images": [to_data_uri(to_png_bytes(a, DISPLAY_SIZE)) for a in imgs
 ```
 - **Truncation** (`sample_noise`, 197–214): `torch.Generator().manual_seed(seed)` (CPU RNG, so the result is reproducible on any machine), `z = randn·truncation`, and if truncation < 1 also `clamp(±2·truncation)`. Below 1 the images are cleaner and more typical but less diverse. Above 1 there is more variety and more artefacts.
 - **run_generator** (217–222): `@torch.no_grad()`, `G(z, labels)` → `(clamp(-1, 1) + 1)/2·255` → `.round().byte()` → numpy `[N, 32, 32]`.
-- **to_png_bytes** (225–232): `Image.fromarray` (mode "L", grayscale) → `resize(128, NEAREST)` (crisp pixels, no blur) → PNG into a `BytesIO`.
+- **to_png_bytes** (225–232): `Image.fromarray` (mode "L", grayscale) → `resize(128, LANCZOS)` (smooth interpolation instead of blocky pixels) → PNG into a `BytesIO`.
 - **to_data_uri** (235–237): `"data:image/png;base64," + base64.b64encode(png)`. The browser displays this directly in `<img src>`, so no file storage and no second request are needed.
 
 **app.js fetch call (app.js 125–155)**
@@ -323,7 +323,7 @@ return {..., "images": [to_data_uri(to_png_bytes(a, DISPLAY_SIZE)) for a in imgs
 | **FastAPI** | Web framework: routing, request parsing, automatic `/docs` (OpenAPI/Swagger), exception handlers, static files, CORS middleware |
 | **Pydantic** | Request schemas with `Field(ge, le)` validation, which produce 422 on bad input |
 | **Uvicorn** | ASGI server that actually listens on the port and runs the FastAPI app |
-| **Pillow (PIL)** | uint8 array → grayscale image, NEAREST upscaling, PNG encoding, grid canvas |
+| **Pillow (PIL)** | uint8 array → grayscale image, LANCZOS upscaling, PNG encoding, grid canvas |
 | stdlib `base64, io, zipfile, csv` | Data URIs, in-memory buffers, zip dataset export with labels.csv |
 
 **Likely D questions**
@@ -478,7 +478,7 @@ def random_image(seed: Optional[int] = Query(None, ge=0, le=2**31 - 1)):
 
 ### Drill 5: "Make the displayed images bigger/smaller"
 - `main.py` 76: `DISPLAY_SIZE = 128` → `256`. It is used at lines 292 and 316.
-- **Effect:** each PNG is upscaled to 256×256 with NEAREST, giving bigger blocky pixels and a larger base64 payload. The model still produces 32×32, so no detail is added. The zip download (line 392) stays at native 32×32. The grid cell size is separate (`make_grid` default `cell=64`, line 240).
+- **Effect:** each PNG is upscaled to 256×256 with LANCZOS, giving a larger, smoother image and a bigger base64 payload. The model still produces 32×32, so no detail is added. The zip download (line 392) stays at native 32×32. The grid cell size is separate (`make_grid` default `cell=64`, line 240).
 - **Verify:** generate, then right-click an image → open in new tab → check the size. CSS may also constrain the display size.
 
 ### Drill 6: "Train for more epochs / change the learning rate"

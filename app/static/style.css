@@ -96,7 +96,7 @@ button.secondary:hover { background: rgba(99, 102, 241, .15); }
 .image-grid img, .image-row img {
   width: 100%;
   max-width: 128px;
-  image-rendering: pixelated;   /* keep pixels sharp when scaled */
+  image-rendering: auto;        /* smooth scaling (use "pixelated" to see raw pixels) */
   border-radius: 4px;
   background: #000;
 }
@@ -104,7 +104,7 @@ button.secondary:hover { background: rgba(99, 102, 241, .15); }
 
 .all-grid { display: flex; gap: .75rem; margin-top: 1rem; align-items: stretch; }
 .all-grid .labels { display: flex; flex-direction: column; justify-content: space-around; font-size: .8rem; color: var(--muted); text-align: right; }
-.all-grid img { max-width: 100%; image-rendering: pixelated; border-radius: 4px; }
+.all-grid img { max-width: 100%; image-rendering: auto; border-radius: 4px; }
 
 .error {
   margin-top: 1rem;

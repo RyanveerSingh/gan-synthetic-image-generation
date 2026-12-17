@@ -223,10 +223,10 @@ def run_generator(z: torch.Tensor, labels: torch.Tensor) -> np.ndarray:
 
 
 def to_png_bytes(arr: np.ndarray, size: Optional[int] = None) -> bytes:
-    """uint8 grayscale array -> PNG bytes (optionally upscaled with nearest-neighbour = crisp pixels)."""
+    """uint8 grayscale array -> PNG bytes (optionally upscaled with LANCZOS = smooth, not blocky)."""
     img = Image.fromarray(arr)  # 2-D uint8 array -> grayscale "L" image
     if size is not None:
-        img = img.resize((size, size), Image.NEAREST)
+        img = img.resize((size, size), Image.LANCZOS)
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
@@ -243,7 +243,7 @@ def make_grid(imgs: np.ndarray, ncols: int, cell: int = 64, pad: int = 2) -> byt
     nrows = (n + ncols - 1) // ncols
     canvas = Image.new("L", (ncols * (cell + pad) + pad, nrows * (cell + pad) + pad), color=40)
     for i, a in enumerate(imgs):
-        tile = Image.fromarray(a).resize((cell, cell), Image.NEAREST)
+        tile = Image.fromarray(a).resize((cell, cell), Image.LANCZOS)
         r, c = divmod(i, ncols)
         canvas.paste(tile, (pad + c * (cell + pad), pad + r * (cell + pad)))
     buf = io.BytesIO()
