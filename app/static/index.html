@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAN Synthetic Image Generator - Fashion-MNIST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div>
+    <h1>GAN-Based Synthetic Image Data Generation</h1>
+    <p class="subtitle">Conditional GAN trained on Fashion-MNIST &middot; Neural Networks &amp; Deep Learning Lab</p>
+  </div>
+  <!-- filled by app.js from GET /api/health -->
+  <div id="status" class="status">Checking server...</div>
+</header>
+
+<main>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="card">
+    <h2>How it works</h2>
+    <div class="pipeline">
+      <span class="box">Random noise <b>z</b> (100 numbers, from the seed)</span>
+      <span class="plus">+</span>
+      <span class="box">Class label <b>y</b> (e.g. "Sneaker")</span>
+      <span class="arrow">&rarr;</span>
+      <span class="box accent">Generator network</span>
+      <span class="arrow">&rarr;</span>
+      <span class="box">32&times;32 synthetic image</span>
+    </div>
+    <p class="muted">
+      The generator was trained adversarially against a discriminator that tries to tell real images from fake ones.
+      The label decides <i>what</i> to draw; the noise <i>z</i> decides the style/variation. The same seed always
+      gives the same images. Everything runs on our own server &ndash; no external AI service is used.
+    </p>
+  </section>
+
+  <!-- ================= GENERATE ================= -->
+  <section class="card">
+    <h2>1. Generate images of one class</h2>
+    <form id="gen-form" class="controls" novalidate>
+      <label>Class
+        <select id="class-select"></select>
+      </label>
+
+      <label>Number of images: <b id="num-value">16</b>
+        <input type="range" id="num-images" min="1" max="64" value="16">
+      </label>
+
+      <label>Seed (empty = random)
+        <span class="row">
+          <input type="number" id="seed" min="0" placeholder="random">
+          <button type="button" id="random-seed" class="secondary">Random</button>
+        </span>
+      </label>
+
+      <label>Truncation: <b id="trunc-value">1.00</b>
+        <input type="range" id="truncation" min="0.1" max="2.0" step="0.05" value="1.0">
+        <small class="muted">&lt; 1 = cleaner but more similar images &middot; &gt; 1 = more variety but more artefacts</small>
+      </label>
+
+      <div class="buttons">
+        <button type="submit" id="gen-btn">Generate</button>
+        <button type="button" id="gen-all-btn" class="secondary">Generate all classes</button>
+      </div>
+    </form>
+
+    <div id="gen-error" class="error hidden"></div>
+    <div id="gen-loading" class="loading hidden"><span class="spinner"></span> Generating...</div>
+    <p id="gen-info" class="muted"></p>
+    <div id="gen-output" class="image-grid"></div>
+    <div id="all-output"></div>
+  </section>
+
+  <!-- ================= INTERPOLATION ================= -->
+  <section class="card">
+    <h2>2. Latent space interpolation</h2>
+    <p class="muted">
+      Moves in a straight line from noise A to noise B. Smooth transitions show the GAN learned a continuous
+      space of designs rather than memorising training images.
+    </p>
+    <form id="interp-form" class="controls" novalidate>
+      <label>Class <select id="interp-class"></select></label>
+      <label>Seed A <input type="number" id="seed-a" min="0" value="1"></label>
+      <label>Seed B <input type="number" id="seed-b" min="0" value="2"></label>
+      <label>Steps: <b id="steps-value">8</b>
+        <input type="range" id="steps" min="2" max="16" value="8">
+      </label>
+      <div class="buttons"><button type="submit">Interpolate</button></div>
+    </form>
+    <div id="interp-error" class="error hidden"></div>
+    <div id="interp-loading" class="loading hidden"><span class="spinner"></span> Interpolating...</div>
+    <div id="interp-output" class="image-row"></div>
+  </section>
+
+  <!-- ================= DOWNLOAD ================= -->
+  <section class="card">
+    <h2>3. Download a synthetic dataset</h2>
+    <p class="muted">
+      Exports labelled 32&times;32 PNGs plus a <code>labels.csv</code> in a zip &ndash; ready to train or augment
+      another classifier (max 500 images).
+    </p>
+    <form id="dl-form" class="controls" novalidate>
+      <label>Class <select id="dl-class"><option value="">All classes (balanced)</option></select></label>
+      <label>Number of images <input type="number" id="dl-num" min="1" max="500" value="100"></label>
+      <label>Seed (optional) <input type="number" id="dl-seed" min="0" placeholder="random"></label>
+      <div class="buttons"><button type="submit">Download synthetic dataset (.zip)</button></div>
+    </form>
+    <div id="dl-error" class="error hidden"></div>
+    <div id="dl-loading" class="loading hidden"><span class="spinner"></span> Building zip...</div>
+  </section>
+
+  <!-- ================= METRICS ================= -->
+  <section class="card">
+    <h2>4. Model evaluation metrics</h2>
+    <p class="muted">
+      FID (lower = better), precision (realism), recall &amp; diversity ratio (coverage / variety),
+      classifier score and class accuracy (is the image recognisably the requested class),
+      and downstream accuracy of a classifier trained on synthetic data (TSTR / augmentation).
+    </p>
+    <button id="metrics-btn" class="secondary">Reload metrics</button>
+    <div id="metrics-loading" class="loading hidden"><span class="spinner"></span> Loading...</div>
+    <div id="metrics-output"></div>
+  </section>
+
+</main>
+
+<footer class="muted">
+  Frontend: plain HTML/CSS/JS &middot; Backend: FastAPI + PyTorch &middot; API docs at <a href="/docs">/docs</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

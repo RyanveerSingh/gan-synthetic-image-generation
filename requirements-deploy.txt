@@ -1,0 +1,7 @@
+# Runtime dependencies for the web app.
+# torch is installed separately in the Dockerfile (CPU-only wheel).
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.0
+pillow>=10.0
+numpy<2.0

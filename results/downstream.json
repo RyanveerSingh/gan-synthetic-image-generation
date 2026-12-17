@@ -1,0 +1,151 @@
+{
+  "steps": 2000,
+  "classifier_width": 16,
+  "seeds": 3,
+  "experiments": [
+    {
+      "setting": "TRTR (real only)",
+      "real_per_class": 6000,
+      "synthetic": null,
+      "acc_mean": 0.9046,
+      "acc_std": 0.0015895492023421955,
+      "accs": [
+        0.9031,
+        0.9068,
+        0.9039
+      ]
+    },
+    {
+      "setting": "TSTR (synthetic only)",
+      "real_per_class": 0,
+      "synthetic": "improved_ema",
+      "acc_mean": 0.8608666666666668,
+      "acc_std": 0.0017745108872274727,
+      "accs": [
+        0.8605,
+        0.8589,
+        0.8632
+      ]
+    },
+    {
+      "setting": "TSTR (synthetic only)",
+      "real_per_class": 0,
+      "synthetic": "baseline",
+      "acc_mean": 0.8680666666666667,
+      "acc_std": 0.0013224556283251694,
+      "accs": [
+        0.8691,
+        0.8662,
+        0.8689
+      ]
+    },
+    {
+      "setting": "Real + synthetic (full)",
+      "real_per_class": 6000,
+      "synthetic": "improved_ema",
+      "acc_mean": 0.8948999999999999,
+      "acc_std": 0.0016573070526208122,
+      "accs": [
+        0.8931,
+        0.8971,
+        0.8945
+      ]
+    },
+    {
+      "setting": "Low-data real only",
+      "real_per_class": 10,
+      "synthetic": null,
+      "acc_mean": 0.7364,
+      "acc_std": 0.00607124369466419,
+      "accs": [
+        0.7284,
+        0.7431,
+        0.7377
+      ]
+    },
+    {
+      "setting": "Low-data real only",
+      "real_per_class": 50,
+      "synthetic": null,
+      "acc_mean": 0.8182,
+      "acc_std": 0.003552463933666339,
+      "accs": [
+        0.8183,
+        0.8138,
+        0.8225
+      ]
+    },
+    {
+      "setting": "Low-data real only",
+      "real_per_class": 100,
+      "synthetic": null,
+      "acc_mean": 0.8463333333333334,
+      "acc_std": 0.0024635114955869064,
+      "accs": [
+        0.8443,
+        0.8449,
+        0.8498
+      ]
+    },
+    {
+      "setting": "Low-data real only",
+      "real_per_class": 500,
+      "synthetic": null,
+      "acc_mean": 0.8844666666666666,
+      "acc_std": 0.0010274023338281877,
+      "accs": [
+        0.8843,
+        0.8858,
+        0.8833
+      ]
+    },
+    {
+      "setting": "Low-data real + synthetic",
+      "real_per_class": 10,
+      "synthetic": "improved_ema",
+      "acc_mean": 0.8611,
+      "acc_std": 0.0018832595855767702,
+      "accs": [
+        0.8593,
+        0.8603,
+        0.8637
+      ]
+    },
+    {
+      "setting": "Low-data real + synthetic",
+      "real_per_class": 50,
+      "synthetic": "improved_ema",
+      "acc_mean": 0.8666999999999999,
+      "acc_std": 0.0017795130420052306,
+      "accs": [
+        0.8682,
+        0.8642,
+        0.8677
+      ]
+    },
+    {
+      "setting": "Low-data real + synthetic",
+      "real_per_class": 100,
+      "synthetic": "improved_ema",
+      "acc_mean": 0.8721333333333333,
+      "acc_std": 0.0016213848676020178,
+      "accs": [
+        0.8713,
+        0.8707,
+        0.8744
+      ]
+    },
+    {
+      "setting": "Low-data real + synthetic",
+      "real_per_class": 500,
+      "synthetic": "improved_ema",
+      "acc_mean": 0.8865666666666666,
+      "acc_std": 0.00047140452079103207,
+      "accs": [
+        0.8869,
+        0.8869,
+        0.8859
+      ]
+    }
+  ]
+}

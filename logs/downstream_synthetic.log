@@ -1,0 +1,10 @@
+[downstream] generated 60k images with improved_ema
+[downstream] generated 60k images with baseline
+[downstream] TSTR (synthetic only)        real/class=0     synth=improved_ema   acc=0.8609 +- 0.0018
+[downstream] TSTR (synthetic only)        real/class=0     synth=baseline       acc=0.8681 +- 0.0013
+[downstream] Real + synthetic (full)      real/class=6000  synth=improved_ema   acc=0.8949 +- 0.0017
+[downstream] Low-data real + synthetic    real/class=10    synth=improved_ema   acc=0.8611 +- 0.0019
+[downstream] Low-data real + synthetic    real/class=50    synth=improved_ema   acc=0.8667 +- 0.0018
+[downstream] Low-data real + synthetic    real/class=100   synth=improved_ema   acc=0.8721 +- 0.0016
+[downstream] Low-data real + synthetic    real/class=500   synth=improved_ema   acc=0.8866 +- 0.0005
+[downstream] saved results/downstream.json

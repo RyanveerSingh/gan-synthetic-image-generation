@@ -1,0 +1,111 @@
+{
+  "real_reference": {
+    "fid": 1.1313855804641835,
+    "classifier_score": 8.404593467712402,
+    "class_accuracy": 0.9253,
+    "precision": 0.8809999823570251,
+    "recall": 0.8730000257492065,
+    "diversity_ratio": 1.0,
+    "nn_dist_to_train_mean": 7.154919624328613,
+    "note": "real train images (10k) vs real test images - lower bound for FID"
+  },
+  "baseline": {
+    "fid": 13.801881439654029,
+    "classifier_score": 8.051474571228027,
+    "class_accuracy": 0.9154,
+    "per_class_accuracy": {
+      "T-shirt/top": 0.886,
+      "Trouser": 0.997,
+      "Pullover": 0.881,
+      "Dress": 0.928,
+      "Coat": 0.784,
+      "Sandal": 0.976,
+      "Shirt": 0.785,
+      "Sneaker": 0.961,
+      "Bag": 0.975,
+      "Ankle boot": 0.981
+    },
+    "precision": 0.881600022315979,
+    "recall": 0.6452000141143799,
+    "diversity_ratio": 0.9308202349424053,
+    "per_class_diversity_ratio": {
+      "T-shirt/top": 0.8476407661479015,
+      "Trouser": 0.9427399373099923,
+      "Pullover": 0.8655728649187076,
+      "Dress": 0.9591737409610626,
+      "Coat": 0.9999196389455592,
+      "Sandal": 0.9449776078875065,
+      "Shirt": 0.8873013653763571,
+      "Sneaker": 0.9715134173726486,
+      "Bag": 0.9261250449511785,
+      "Ankle boot": 0.9929610882773011
+    },
+    "nn_dist_to_train_mean": 7.920476913452148
+  },
+  "improved": {
+    "fid": 9.727226176459988,
+    "classifier_score": 8.16299819946289,
+    "class_accuracy": 0.9129,
+    "per_class_accuracy": {
+      "T-shirt/top": 0.858,
+      "Trouser": 0.996,
+      "Pullover": 0.871,
+      "Dress": 0.898,
+      "Coat": 0.861,
+      "Sandal": 0.96,
+      "Shirt": 0.726,
+      "Sneaker": 0.972,
+      "Bag": 0.992,
+      "Ankle boot": 0.995
+    },
+    "precision": 0.8640000224113464,
+    "recall": 0.6823999881744385,
+    "diversity_ratio": 0.9571608512980369,
+    "per_class_diversity_ratio": {
+      "T-shirt/top": 0.9100029754927863,
+      "Trouser": 0.9731562481752045,
+      "Pullover": 0.9053054219852508,
+      "Dress": 0.9379642326569413,
+      "Coat": 0.9846935364810515,
+      "Sandal": 1.0206611430391817,
+      "Shirt": 0.9100727485229746,
+      "Sneaker": 1.029209579679772,
+      "Bag": 0.9573877405380444,
+      "Ankle boot": 0.9683644567122343
+    },
+    "nn_dist_to_train_mean": 7.894876480102539
+  },
+  "improved_ema": {
+    "fid": 7.900914322174003,
+    "classifier_score": 8.240209579467773,
+    "class_accuracy": 0.913,
+    "per_class_accuracy": {
+      "T-shirt/top": 0.917,
+      "Trouser": 0.998,
+      "Pullover": 0.921,
+      "Dress": 0.905,
+      "Coat": 0.775,
+      "Sandal": 0.944,
+      "Shirt": 0.715,
+      "Sneaker": 0.969,
+      "Bag": 0.99,
+      "Ankle boot": 0.996
+    },
+    "precision": 0.8859999775886536,
+    "recall": 0.6909999847412109,
+    "diversity_ratio": 0.959415667437225,
+    "per_class_diversity_ratio": {
+      "T-shirt/top": 0.9196004956388582,
+      "Trouser": 0.924873048101771,
+      "Pullover": 0.9316634622434249,
+      "Dress": 0.9556801449317675,
+      "Coat": 1.0324802414319445,
+      "Sandal": 1.0081928605565869,
+      "Shirt": 0.9277012524708493,
+      "Sneaker": 0.9976793020740498,
+      "Bag": 0.9613275015854266,
+      "Ankle boot": 0.9321562313729718
+    },
+    "nn_dist_to_train_mean": 7.474320888519287
+  }
+}

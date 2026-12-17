@@ -1,0 +1,14 @@
+# Training / evaluation (install torch with CUDA from https://pytorch.org for GPU training)
+torch>=2.0
+torchvision>=0.15
+numpy
+scipy
+scikit-learn
+matplotlib
+pillow
+tqdm
+# Web app
+fastapi
+uvicorn[standard]
+pydantic>=2
+python-multipart

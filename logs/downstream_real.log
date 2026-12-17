@@ -1,0 +1,5 @@
+[downstream] TRTR (real only)             real/class=6000  synth=None           acc=0.9046 +- 0.0016
+[downstream] Low-data real only           real/class=10    synth=None           acc=0.7364 +- 0.0061
+[downstream] Low-data real only           real/class=50    synth=None           acc=0.8182 +- 0.0036
+[downstream] Low-data real only           real/class=100   synth=None           acc=0.8463 +- 0.0025
+[downstream] Low-data real only           real/class=500   synth=None           acc=0.8845 +- 0.0010

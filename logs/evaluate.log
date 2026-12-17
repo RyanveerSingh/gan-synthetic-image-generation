@@ -1,0 +1,5 @@
+[eval] real reference: {'fid': 1.1313855804641835, 'classifier_score': 8.404593467712402, 'class_accuracy': 0.9253, 'precision': 0.8809999823570251, 'recall': 0.8730000257492065, 'diversity_ratio': 1.0, 'nn_dist_to_train_mean': 7.154919624328613}
+[eval] baseline: FID=13.80 CS=8.05 acc=0.915 P=0.882 R=0.645 div=0.931
+[eval] improved: FID=9.73 CS=8.16 acc=0.913 P=0.864 R=0.682 div=0.957
+[eval] improved_ema: FID=7.90 CS=8.24 acc=0.913 P=0.886 R=0.691 div=0.959
+[eval] saved results/metrics.json

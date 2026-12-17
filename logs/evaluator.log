@@ -1,0 +1,7 @@
+[eval] training evaluator classifier on full real training set ...
+   step 1000/4000 loss=0.169
+   step 2000/4000 loss=0.349
+   step 3000/4000 loss=0.199
+   step 4000/4000 loss=0.120
+[eval] evaluator test accuracy = 0.9253
+[eval] real reference: {'fid': 1.1313855804758024, 'classifier_score': 8.404593467712402, 'class_accuracy': 0.9253, 'precision': 0.8809999823570251, 'recall': 0.8730000257492065, 'diversity_ratio': 1.0, 'nn_dist_to_train_mean': 7.154919624328613}

@@ -1,0 +1,10 @@
+# Files NOT copied into the Docker image (keeps it small)
+data/
+runs/
+.venv/
+venv/
+**/__pycache__/
+*.pyc
+.git/
+.ipynb_checkpoints/
+*.log

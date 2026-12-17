@@ -1,0 +1,22 @@
+[train] variant=improved device=cpu cfg={'loss': 'hinge', 'use_sn': True, 'cond': 'projection', 'lr_g': 0.0002, 'lr_d': 0.0004, 'betas': (0.0, 0.9), 'ema': True}
+[epoch   1/20] D=0.487 G=1.478 D(x)=2.08 D(G(z))=-1.32 t=201.8s
+[epoch   2/20] D=0.896 G=0.927 D(x)=0.94 D(G(z))=-0.82 t=414.2s
+[epoch   3/20] D=1.170 G=0.585 D(x)=0.55 D(G(z))=-0.54 t=662.5s
+[epoch   4/20] D=1.411 G=0.381 D(x)=0.35 D(G(z))=-0.35 t=889.7s
+[epoch   5/20] D=1.557 G=0.265 D(x)=0.26 D(G(z))=-0.24 t=1123.9s
+[epoch   6/20] D=1.654 G=0.220 D(x)=0.19 D(G(z))=-0.19 t=1375.8s
+[epoch   7/20] D=1.716 G=0.169 D(x)=0.16 D(G(z))=-0.15 t=1556.4s
+[epoch   8/20] D=1.760 G=0.140 D(x)=0.14 D(G(z))=-0.12 t=1757.3s
+[epoch   9/20] D=1.796 G=0.120 D(x)=0.12 D(G(z))=-0.10 t=1987.2s
+[epoch  10/20] D=1.823 G=0.106 D(x)=0.10 D(G(z))=-0.09 t=2204.0s
+[epoch  11/20] D=1.846 G=0.084 D(x)=0.09 D(G(z))=-0.08 t=2411.2s
+[epoch  12/20] D=1.863 G=0.072 D(x)=0.08 D(G(z))=-0.06 t=2644.0s
+[epoch  13/20] D=1.881 G=0.097 D(x)=0.04 D(G(z))=-0.08 t=2810.8s
+[epoch  14/20] D=1.888 G=0.051 D(x)=0.07 D(G(z))=-0.04 t=2937.2s
+[epoch  15/20] D=1.899 G=0.049 D(x)=0.07 D(G(z))=-0.04 t=3059.2s
+[epoch  16/20] D=1.906 G=0.073 D(x)=0.03 D(G(z))=-0.06 t=3179.1s
+[epoch  17/20] D=1.913 G=0.020 D(x)=0.08 D(G(z))=-0.01 t=3300.0s
+[epoch  18/20] D=1.919 G=0.056 D(x)=0.03 D(G(z))=-0.05 t=3420.3s
+[epoch  19/20] D=1.923 G=0.029 D(x)=0.06 D(G(z))=-0.02 t=3540.3s
+[epoch  20/20] D=1.926 G=0.057 D(x)=0.03 D(G(z))=-0.05 t=3675.9s
+[train] done in 3676s -> C:\Users\ryanc\Desktop\nndl_research\runs\improved
