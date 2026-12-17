@@ -54,6 +54,8 @@ run_app.bat            # http://127.0.0.1:8000   (API docs at /docs)
 
 ## Deploy
 
+**Live demo:** https://gan-synthetic-fashion.onrender.com (free tier: first request after idle takes ~1 min)
+
 See [DEPLOYMENT.md](DEPLOYMENT.md) (Render.com with Docker; `render.yaml` blueprint included).
 
 ## Results

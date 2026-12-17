@@ -165,7 +165,7 @@ A: "It's a single page with four forms. No build step, no node_modules, and Fast
 - **Alternative:** Render.com (DEPLOYMENT.md §2). The CMD's `${PORT}` lets Render inject its own port.
 - **Health check:** `GET /api/health`.
 
-**Demo:** open `https://gan-synthetic-fashion.onrender.com` (your service URL), show the badge "Model loaded (improved, cpu)", then Generate. Show the Render **Logs** tab with the `[app] loaded generator ...` line, `/docs` on the live URL, and the **Files** tab (Dockerfile, models/generator.pt).
+**Demo:** open `https://gan-synthetic-fashion.onrender.com`, show the badge "Model loaded (improved, cpu)", then Generate. Show the Render **Logs** tab with the `[app] loaded generator ...` line, `/docs` on the live URL, and the **Files** tab (Dockerfile, models/generator.pt).
 
 **Q: "Do you need Git LFS?"**
 A: "generator.pt is about 1.5 MB, below HF's 10 MB plain-git limit, so no."
@@ -637,7 +637,7 @@ const problem =
 ## 6. Pre-viva checklist
 **Tonight**
 - [ ] **The project folder is not a git repo yet.** `git init`, commit (the `.gitignore` already excludes `.venv/ data/ runs/*/D.pt`), push to GitHub, and have the repo URL ready.
-- [ ] Deploy on Render (DEPLOYMENT.md §2), confirm the log shows `[app] loaded generator ...`, and write the URL here: `https://________________.onrender.com`
+- [ ] Deploy on Render (DEPLOYMENT.md §2), confirm the log shows `[app] loaded generator ...`, and live URL: https://gan-synthetic-fashion.onrender.com
 - [ ] Re-read `REPORT.md` and `results/results_tables.md`. Open `results/figures/` (samples_comparison, training_curves, quality_metrics, downstream, truncation, interpolation, nearest_neighbours).
 - [ ] Each student does at least 5 drills from §4 **by hand without AI**, then reverts them. Keep a clean backup copy of the folder.
 
