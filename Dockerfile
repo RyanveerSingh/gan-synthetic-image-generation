@@ -16,7 +16,7 @@ ENV HOME=/home/user \
 WORKDIR /home/user/app
 
 # 1) CPU-only PyTorch (~200 MB instead of ~2 GB for the CUDA build - free hosts have no GPU)
-RUN pip install --no-cache-dir --upgrade pip && \
+RUN pip install --no-cache-dir --user --upgrade pip && \
     pip install --no-cache-dir --user torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
 
 # 2) the rest of the dependencies
