@@ -1,0 +1,14 @@
+# Render.com blueprint: one free Docker web service built from this repo's Dockerfile.
+# Render sets the PORT env var; the Dockerfile's CMD passes it to uvicorn.
+services:
+  - type: web
+    name: gan-synthetic-fashion
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEVICE
+        value: cpu
+      - key: MODEL_PATH
+        value: /home/user/app/models/generator.pt

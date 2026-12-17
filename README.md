@@ -2,7 +2,7 @@
 
 Conditional GAN pipeline that generates labelled synthetic **Fashion-MNIST** images (10 clothing classes),
 evaluates their **quality**, **diversity** and **usefulness for downstream classifier training**, and serves
-the generator through a **FastAPI web app** deployable to Hugging Face Spaces.
+the generator through a **FastAPI web app** deployed on Render.com (Docker).
 
 ## Project structure
 
@@ -54,7 +54,7 @@ run_app.bat            # http://127.0.0.1:8000   (API docs at /docs)
 
 ## Deploy
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) (Hugging Face Spaces with Docker; Render.com as an alternative).
+See [DEPLOYMENT.md](DEPLOYMENT.md) (Render.com with Docker; `render.yaml` blueprint included).
 
 ## Results
 

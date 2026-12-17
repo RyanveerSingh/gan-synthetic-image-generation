@@ -30,7 +30,7 @@ Whether synthetic data is *useful* is a separate question from whether it *looks
 2. An evaluation protocol suited to small grayscale images. It uses a domain-specific feature extractor for FID, classifier score, improved precision/recall, intra-class diversity and a pixel-space memorisation check, and it reports real-vs-real reference values for calibration.
 3. A downstream study: train-real/test-real (TRTR), train-synthetic/test-real (TSTR), real+synthetic, and a low-data augmentation sweep over 10–500 real images per class, each with three seeds.
 4. An honest analysis of two non-obvious findings. First, better FID did not translate into better TSTR accuracy. Second, the low-data augmentation gains are affected by information leakage.
-5. A deployed web application (FastAPI + Docker, Hugging Face Spaces-ready) that serves the trained generator and exports labelled synthetic datasets.
+5. A deployed web application (FastAPI + Docker, deployed on Render.com) that serves the trained generator and exports labelled synthetic datasets.
 
 ---
 
@@ -274,7 +274,7 @@ At start-up the server rebuilds the `Generator` from the checkpoint metadata, lo
 
 **Validation and error handling.** Validation happens at two levels. The JavaScript client checks ranges before sending a request, which gives immediate feedback. The server is authoritative: Pydantic `Field(ge=…, le=…)` and `Query` constraints reject invalid inputs. A custom exception handler turns every error into a uniform `{"error": "<readable message>"}` body. Invalid inputs return **422** (e.g. `num_images` above 64, or an unknown `class_name`, with the list of valid names). Requests that arrive when the checkpoint failed to load return **503**; the server still starts and `/api/health` reports `model_loaded: false`. Unexpected exceptions return **500** with a generic message, and the details are logged on the server only. In the API, truncation multiplies $z$ by the chosen factor and, for factors below 1, additionally clips $z$ to $\pm 2\times$ the factor.
 
-**Deployment.** The `Dockerfile` builds a single image from `python:3.10-slim`. It runs as non-root user uid 1000 (required by Hugging Face Spaces), installs the CPU-only PyTorch wheel and the small dependency list, copies `gan/`, `app/`, `models/` and `results/`, and starts `uvicorn app.main:app --host 0.0.0.0 --port ${PORT}`. The same image runs on Hugging Face Spaces (Docker SDK, free CPU tier, port 7860), on Render.com (which injects `PORT`) or on any Docker host. The deployed checkpoint has 376,489 parameters (about 1.5 MB), so Git LFS is not required. Because frontend and API share an origin, the client uses relative URLs. CORS is nonetheless enabled so that the API can be called from a separately hosted frontend.
+**Deployment.** The `Dockerfile` builds a single image from `python:3.10-slim`. It runs as non-root user uid 1000 (a container-security best practice, also required by Hugging Face Spaces), installs the CPU-only PyTorch wheel and the small dependency list, copies `gan/`, `app/`, `models/` and `results/`, and starts `uvicorn app.main:app --host 0.0.0.0 --port ${PORT}`. The same image runs on Hugging Face Spaces (Docker SDK, free CPU tier, port 7860), on Render.com (which injects `PORT`) or on any Docker host. The deployed checkpoint has 376,489 parameters (about 1.5 MB), so Git LFS is not required. Because frontend and API share an origin, the client uses relative URLs. CORS is nonetheless enabled so that the API can be called from a separately hosted frontend.
 
 **Table 5.** Environment variables.
 
@@ -282,7 +282,7 @@ At start-up the server rebuilds the `Generator` from the checkpoint metadata, lo
 |---|---|---|
 | `MODEL_PATH` | `/home/user/app/models/generator.pt` | checkpoint to load |
 | `DEVICE` | `cpu` | inference device (`cpu` or `cuda`) |
-| `PORT` | `7860` | listening port (HF Spaces requires 7860; Render sets its own) |
+| `PORT` | `7860` | listening port (Render injects its own value at runtime) |
 
 ---
 

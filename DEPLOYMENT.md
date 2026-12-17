@@ -40,7 +40,7 @@ docker run -p 7860:7860 gan-app        # then open http://localhost:7860
 
 ---
 
-## 1. Deploy on Hugging Face Spaces (recommended, free)
+## 1. Hugging Face Spaces (NOTE: Docker Spaces now require a paid PRO plan - we use Render, section 2)
 
 Free CPU Space: 2 vCPU, 16 GB RAM - far more than this ~1.1M-parameter generator needs.
 
@@ -90,7 +90,9 @@ Free Spaces go to sleep after ~48 h without visitors; the first visit wakes them
 
 ---
 
-## 2. Alternative: Render.com (free web service)
+## 2. Render.com (free web service) - the platform we deployed on
+
+Fastest route: the repo contains `render.yaml`, so on Render choose **New -> Blueprint**, pick the GitHub repo and click **Apply**. Manual route:
 
 1. Push the project (with `models/generator.pt` and `results/`) to a GitHub repository.
    Make sure `data/`, `runs/`, `.venv/` are not committed (add them to `.gitignore`).

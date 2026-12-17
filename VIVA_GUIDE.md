@@ -154,10 +154,10 @@ A: "Client-side checks give instant feedback. Server-side checks are the real se
 A: "It's a single page with four forms. No build step, no node_modules, and FastAPI serves it directly."
 
 ### C. Deployment (1 mark, team)
-**Say:** "One Docker container on Hugging Face Spaces (Docker SDK, free CPU basic). That one container hosts **both** the frontend and the backend. FastAPI serves the static files at `/` and the API at `/api/*`."
+**Say:** "One Docker container on Render.com (free web service, built from our GitHub repo's Dockerfile; Hugging Face Docker Spaces now need a paid PRO plan, so we chose Render). That one container hosts **both** the frontend and the backend. FastAPI serves the static files at `/` and the API at `/api/*`."
 
-- **Dockerfile**: `python:3.10-slim` (line 4). Creates non-root user uid 1000, which HF requires (lines 7–8). Env vars `MODEL_PATH=/home/user/app/models/generator.pt`, `DEVICE=cpu`, `PORT=7860` (lines 12–14). Installs the **CPU-only torch wheel** (line 19, about 200 MB instead of about 2 GB), then `requirements-deploy.txt` (fastapi, uvicorn[standard], pydantic≥2, pillow, numpy<2). Copies `gan/ app/ models/ results/` (lines 26–29). Runs `CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT}` (line 34).
-- **`README_SPACE.md`** is the YAML header (`sdk: docker`, `app_port: 7860`) and becomes the Space's README.md.
+- **Dockerfile**: `python:3.10-slim` (line 4). Creates non-root user uid 1000 for security (lines 7–8). Env vars `MODEL_PATH=/home/user/app/models/generator.pt`, `DEVICE=cpu`, `PORT=7860` (lines 12–14). Installs the **CPU-only torch wheel** (line 19, about 200 MB instead of about 2 GB), then `requirements-deploy.txt` (fastapi, uvicorn[standard], pydantic≥2, pillow, numpy<2). Copies `gan/ app/ models/ results/` (lines 26–29). Runs `CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT}` (line 34).
+- **`README_SPACE.md`** is the YAML header (`sdk: docker`, `app_port: 7860`) and becomes the Space's README.md if deploying to HF (not used on Render; `render.yaml` describes the Render service instead).
 - **`.dockerignore`** excludes `data/ runs/ .venv/`, which keeps the image small.
 - **Env vars:** read in `main.py` lines 71–72 with `os.environ.get("MODEL_PATH", default)` and `os.environ.get("DEVICE","cpu")`. `PORT` is used only by the Dockerfile CMD. On HF they can be changed in Settings → Variables and secrets.
 - **Model service:** the model is **in-process**. It is loaded once at import time (main.py lines 85–95) and reused by every request. **No external AI APIs and no API keys/secrets.**
@@ -165,13 +165,13 @@ A: "It's a single page with four forms. No build step, no node_modules, and Fast
 - **Alternative:** Render.com (DEPLOYMENT.md §2). The CMD's `${PORT}` lets Render inject its own port.
 - **Health check:** `GET /api/health`.
 
-**Demo:** open `https://<user>-<space>.hf.space`, show the badge "Model loaded (improved, cpu)", then Generate. Show the Space **Logs** tab with the `[app] loaded generator ...` line, `/docs` on the live URL, and the **Files** tab (Dockerfile, models/generator.pt).
+**Demo:** open `https://gan-synthetic-fashion.onrender.com` (your service URL), show the badge "Model loaded (improved, cpu)", then Generate. Show the Render **Logs** tab with the `[app] loaded generator ...` line, `/docs` on the live URL, and the **Files** tab (Dockerfile, models/generator.pt).
 
 **Q: "Do you need Git LFS?"**
 A: "generator.pt is about 1.5 MB, below HF's 10 MB plain-git limit, so no."
 
 **Q: "What happens if the Space is asleep?"**
-A: "Free Spaces sleep after about 48 h idle. The first visit wakes them in about 30 s. We warmed it up before the viva."
+A: "Render's free tier spins the service down after 15 min idle. The first visit cold-starts it in about a minute. We warmed it up before the viva."
 
 **Q: "Is there a database?"**
 A: "No. Generation is stateless and deterministic from the seed. Weights are a file. Metrics are static JSON. There are no users or history to persist, so a DB would add complexity for nothing."
@@ -637,12 +637,12 @@ const problem =
 ## 6. Pre-viva checklist
 **Tonight**
 - [ ] **The project folder is not a git repo yet.** `git init`, commit (the `.gitignore` already excludes `.venv/ data/ runs/*/D.pt`), push to GitHub, and have the repo URL ready.
-- [ ] Deploy the HF Space (DEPLOYMENT.md §1), confirm the build log shows `[app] loaded generator ...`, and write the URL here: `https://________________.hf.space`
+- [ ] Deploy on Render (DEPLOYMENT.md §2), confirm the log shows `[app] loaded generator ...`, and write the URL here: `https://________________.onrender.com`
 - [ ] Re-read `REPORT.md` and `results/results_tables.md`. Open `results/figures/` (samples_comparison, training_curves, quality_metrics, downstream, truncation, interpolation, nearest_neighbours).
 - [ ] Each student does at least 5 drills from §4 **by hand without AI**, then reverts them. Keep a clean backup copy of the folder.
 
 **Morning (before 10:00)**
-- [ ] **Wake the Space** 10–15 minutes before (free Spaces sleep). Open it and click Generate once.
+- [ ] **Wake the Render service** 2–5 minutes before (free services sleep after 15 min idle). Open it and click Generate once.
 - [ ] Locally: double-click `run_app.bat` and open `http://localhost:8000` and `/docs`. This is the backup if Wi-Fi fails.
 - [ ] Have these open in tabs: the live URL, the local app, `/docs`, VS Code with `app/main.py`, `gan/train_gan.py`, `gan/models.py`, `gan/evaluate.py` and `app/static/app.js`, plus the figures and the report.
 - [ ] Commands ready:
